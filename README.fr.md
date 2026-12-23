@@ -9,8 +9,11 @@
 
 Tout ce qu'elle fait se voit, s'explique, et se défait d'un Ctrl+Z.
 
-**[Télécharger pour Windows](https://github.com/proofstudio/proof-studio/releases/latest)** · [Construire](BUILDING.md) · [La suite](ROADMAP.md) ·
-[Contribuer](CONTRIBUTING.md) · [English](README.md)
+<a href="https://proofstudio.fr/fr/"><img src="docs/images/button-site-fr.svg" alt="Essaie-le sur proofstudio.fr"></a>
+
+<a href="https://github.com/proofstudio/proof-studio/releases/latest"><img src="docs/images/button-download-fr.svg" alt="Télécharger pour Windows"></a>
+
+[Construire](BUILDING.md) · [La suite](ROADMAP.md) · [Contribuer](CONTRIBUTING.md) · [English](README.md)
 
 <img src="docs/images/proof.webp" alt="Une mélodie dans le piano-roll de Proof Studio : une note écrite à la main, la suite proposée en gris, gardée avec Tab, puis jouée" width="100%">
 
@@ -41,14 +44,37 @@ Il faut Windows 10 ou 11, en 64 bits.
 
 ## Ce qu'il fait
 
-- **Composer.** Une seule page, la Toile, montre tout le morceau, avec les gestes de FL Studio. Un double-clic sur un
-  bloc ouvre son piano-roll sur place. Joue au clavier MIDI ou au clavier de l'ordinateur.
-- **Trouver des sons.** Le navigateur répond à « kick sombre et court » ou « 808 en la » depuis un index fait sur ta
-  machine, et compose un kit cohérent avec tes samples.
-- **Mixer.** Des inserts numérotés, une vue du vrai routage, et un mixage automatique qui donne chaque réglage avec sa
-  raison et sa mesure. Tu l'écoutes avant de le garder.
-- **Continuer une idée.** Écris une mesure ou deux et arrête-toi : Proof montre une suite possible, en gris. Tab la
-  garde.
+Proof se parle en français ou en anglais ; les images le montrent en anglais.
+
+### Composer
+
+Une seule page, la Toile, montre tout le morceau, avec les gestes de FL Studio. Un double-clic sur un bloc ouvre son
+piano-roll sur place. Joue au clavier MIDI ou au clavier de l'ordinateur.
+
+<img src="docs/images/canvas.webp" alt="La Toile : un morceau de la mesure 1 à la mesure 11, les pistes Beat, 808, Chords et Lead en blocs de couleur qui montrent leurs notes" width="620">
+
+### Continuer une idée
+
+Écris une mesure ou deux et arrête-toi : Proof montre une suite possible, en gris. Tab la garde.
+
+<img src="docs/images/next-bars.webp" alt="Le piano-roll : dix notes déjà écrites, puis quatre notes grises que Proof propose pour la mesure suivante" width="720">
+
+### Trouver des sons
+
+Le navigateur répond à « kick sombre et court » ou « 808 en la » depuis un index fait sur ta machine, et compose un kit
+cohérent avec tes samples.
+
+<img src="docs/images/browser.webp" alt="Le navigateur de sons : un kit de batterie en liste, avec la forme d'onde, le rôle, la hauteur et la durée de chaque son, et des filtres au-dessus" width="620">
+
+### Mixer
+
+Des inserts numérotés, une vue du vrai routage, et un mixage automatique qui donne chaque réglage avec sa raison et sa
+mesure. Tu l'écoutes avant de le garder.
+
+<img src="docs/images/mix.webp" alt="Un mixage proposé par Proof : le niveau avant et après, pourquoi il s'arrête là, et les boutons Avant, Après, Montrer dans le Mixer, Garder et Refuser" width="420">
+
+### Et aussi
+
 - **Démonter un morceau.** Sépare un morceau en quatre stems, ou mets une mélodie en notes, sur ta machine.
 - **Lui parler.** Tiens Ctrl droit et dis ce que tu veux. La parole est transcrite sur ta machine ; la phrase attend
   ton Entrée dans le champ de ton assistant.
@@ -87,4 +113,10 @@ est listé avec sa licence. Ce dépôt ne livre aucun modèle d'IA : ta machine 
 
 Fait par Samy B (conception et développement), Omar S (gestion de projet et marketing, sans code).
 
-<div align="center"><sub>Powered by Tracktion Engine</sub></div>
+<div align="center">
+
+**[proofstudio.fr](https://proofstudio.fr/fr/)** : finis un beat dans ton navigateur, puis télécharge Proof.
+
+<sub>Powered by Tracktion Engine</sub>
+
+</div>
