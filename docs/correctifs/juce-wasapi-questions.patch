@@ -1,0 +1,51 @@
+diff --git a/modules/juce_audio_devices/native/juce_WASAPI_windows.cpp b/modules/juce_audio_devices/native/juce_WASAPI_windows.cpp
+index ff02aeff11..384d4412ba 100644
+--- a/modules/juce_audio_devices/native/juce_WASAPI_windows.cpp
++++ b/modules/juce_audio_devices/native/juce_WASAPI_windows.cpp
+@@ -37,6 +37,12 @@ namespace juce
+ 
+ JUCE_BEGIN_IGNORE_WARNINGS_GCC_LIKE ("-Wlanguage-extension-token")
+ 
++// Proof Studio (docs/correctifs/juce-wasapi-questions.patch): the questions put to Windows'
++// audio service, counted for the log of Proof's start. The calls of the WASAPI audio thread,
++// the buffers it fills while a card plays, are not questions and are left out.
++std::atomic<int> wasapiServiceQuestions { 0 };
++static thread_local bool onWasapiAudioThread = false;
++
+ #ifndef JUCE_WASAPI_LOGGING
+  #define JUCE_WASAPI_LOGGING 0
+ #endif
+@@ -47,6 +53,9 @@ namespace WasapiClasses
+ 
+ static void logFailure ([[maybe_unused]] HRESULT hr)
+ {
++    if (! onWasapiAudioThread)
++        wasapiServiceQuestions.fetch_add (1, std::memory_order_relaxed);
++
+     jassert (hr != (HRESULT) 0x800401f0); // If you hit this, it means you're trying to call from
+                                           // a thread which hasn't been initialised with CoInitialize().
+ 
+@@ -613,6 +622,7 @@ private:
+     void createSessionEventCallback()
+     {
+         deleteSessionEventCallback();
++        wasapiServiceQuestions.fetch_add (2, std::memory_order_relaxed);
+         client->GetService (__uuidof (IAudioSessionControl),
+                             (void**) audioSessionControl.resetAndGetPointerAddress());
+ 
+@@ -704,6 +714,7 @@ private:
+             format.Format.nAvgBytesPerSec = (DWORD) (format.Format.nSamplesPerSec * format.Format.nChannels * format.Format.wBitsPerSample / 8);
+ 
+             WAVEFORMATEX* nearestFormat = nullptr;
++            wasapiServiceQuestions.fetch_add (1, std::memory_order_relaxed);
+ 
+             if (SUCCEEDED (audioClient->IsFormatSupported (isExclusiveMode (deviceMode) ? AUDCLNT_SHAREMODE_EXCLUSIVE
+                                                                                         : AUDCLNT_SHAREMODE_SHARED,
+@@ -1546,6 +1557,7 @@ public:
+     void run() override
+     {
+         setMMThreadPriority();
++        onWasapiAudioThread = true;
+ 
+         auto bufferSize        = currentBufferSizeSamples;
+         auto numInputBuffers   = getActiveInputChannels().countNumberOfSetBits();

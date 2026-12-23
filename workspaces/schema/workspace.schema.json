@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawia.local/schema/workspace.schema.json",
+  "title": "Workspace manifest",
+  "description": "Declarative description of a workspace: which panels exist, how they are laid out, which commands and services are exposed. Contains no pixel values: sizes are relative weights or fractions of the desktop, visual values live in core/ui/tokens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "label",
+    "panels",
+    "layout"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "workshop": {
+      "description": "Reserved for presentation workshops: never offered in the application everyone uses, only when it is launched with --atelier.",
+      "type": "boolean"
+    },
+    "panels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "layout": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/layoutNode"
+        },
+        {
+          "$ref": "#/$defs/windowedLayout"
+        }
+      ]
+    },
+    "commands": {
+      "description": "Command Bus command types surfaced in this workspace (menus, palette, MCP).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/commandType"
+      }
+    },
+    "services": {
+      "description": "Python services this workspace needs at startup.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "mcp",
+          "harmony",
+          "conditioning",
+          "ia_provider"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "commandType": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "layoutNode": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "panel"
+          ],
+          "properties": {
+            "panel": {
+              "$ref": "#/$defs/identifier"
+            },
+            "weight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "split",
+            "children"
+          ],
+          "properties": {
+            "split": {
+              "enum": [
+                "horizontal",
+                "vertical"
+              ]
+            },
+            "weight": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "children": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/layoutNode"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "windowedLayout": {
+      "description": "Pages in windows over a desktop, the way FL Studio shows them, under a bar that is always there.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pages"
+      ],
+      "properties": {
+        "bar": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "pages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "panel",
+              "title"
+            ],
+            "properties": {
+              "panel": {
+                "$ref": "#/$defs/identifier"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "shortcut": {
+                "type": "string",
+                "pattern": "^F([1-9]|1[0-2])$"
+              },
+              "tab": {
+                "type": "boolean"
+              },
+              "open": {
+                "type": "boolean"
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "compact": {
+                "description": "Its place on a small screen, taken at the first placing; what it does not say is the page's.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "open": {
+                    "type": "boolean"
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

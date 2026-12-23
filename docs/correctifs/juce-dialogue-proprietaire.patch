@@ -1,0 +1,82 @@
+diff --git a/modules/juce_gui_basics/native/juce_FileChooser_windows.cpp b/modules/juce_gui_basics/native/juce_FileChooser_windows.cpp
+index 76f7391381..6ebdcc2ee1 100644
+--- a/modules/juce_gui_basics/native/juce_FileChooser_windows.cpp
++++ b/modules/juce_gui_basics/native/juce_FileChooser_windows.cpp
+@@ -48,9 +48,17 @@ public:
+ 
+     Win32NativeFileChooser (Component* parent, int flags, FilePreviewComponent* previewComp,
+                             const File& startingFile, const String& titleToUse,
+-                            const String& filtersToUse)
++                            const String& filtersToUse, Component* ownerComponent = nullptr)
+         : Thread (SystemStats::getJUCEVersion() + ": Native Win32 FileChooser"),
+           owner (parent),
++          // Proof Studio (docs/correctifs/juce-dialogue-proprietaire.patch): the dialog runs on a thread of
++          // its own, where GetActiveWindow() is always null. Unowned, it went behind the window that took the
++          // foreground after it, and the application waited for it unseen. Its owner is now the window of
++          // the FileChooser's parent component, else the active window, both read here on the message thread:
++          // always above it.
++          ownerWindow (ownerComponent != nullptr && ownerComponent->getTopLevelComponent()->getPeer() != nullptr
++                           ? (HWND) ownerComponent->getTopLevelComponent()->getPeer()->getNativeHandle()
++                           : activeOwner()),
+           title (titleToUse),
+           filtersString (filtersToUse.replaceCharacter (',', ';')),
+           selectsDirectories ((flags & FileBrowserComponent::canSelectDirectories)   != 0),
+@@ -161,6 +169,21 @@ private:
+ 
+     //==============================================================================
+     const Component::SafePointer<Component> owner;
++    const HWND ownerWindow;
++    HWND ownerOrActive() const { return ownerWindow != nullptr ? ownerWindow : GetActiveWindow(); }
++
++    // The active window of the message thread, unless it is an alert box: a chooser launched from a box's
++    // answer would be owned by a window deleted just after, and go with it.
++    static HWND activeOwner()
++    {
++        const auto active = GetActiveWindow();
++
++        for (int i = ComponentPeer::getNumPeers(); --i >= 0;)
++            if (auto* peer = ComponentPeer::getPeer (i); peer != nullptr && (HWND) peer->getNativeHandle() == active)
++                return dynamic_cast<AlertWindow*> (&peer->getComponent()) != nullptr ? nullptr : active;
++
++        return active;
++    }
+     String title, filtersString;
+     std::unique_ptr<CustomComponentHolder> customComponent;
+     String initialPath, returnedString;
+@@ -332,7 +355,7 @@ private:
+ 
+             Events events { *this };
+             ScopedAdvise scope { dialog, events };
+-            return dialog.Show (GetActiveWindow()) == S_OK;
++            return dialog.Show (ownerOrActive()) == S_OK;
+         }();
+ 
+         ScopedLock lock (deletingDialog);
+@@ -438,7 +461,7 @@ private:
+         if (selectsDirectories)
+         {
+             BROWSEINFO bi = {};
+-            bi.hwndOwner = GetActiveWindow();
++            bi.hwndOwner = ownerOrActive();
+             bi.pszDisplayName = files;
+             bi.lpszTitle = title.toWideCharPointer();
+             bi.lParam = (LPARAM) this;
+@@ -488,7 +511,7 @@ private:
+                 startingFile.getFullPathName().copyToUTF16 (files, charsAvailableForResult * sizeof (WCHAR));
+             }
+ 
+-            of.hwndOwner = GetActiveWindow();
++            of.hwndOwner = ownerOrActive();
+             of.lpstrFilter = filters.getData();
+             of.nFilterIndex = 1;
+             of.lpstrFile = files;
+@@ -825,7 +848,8 @@ public:
+     Native (FileChooser& fileChooser, int flagsIn, FilePreviewComponent* previewComp)
+         : owner (fileChooser),
+           nativeFileChooser (std::make_unique<Win32NativeFileChooser> (this, flagsIn, previewComp, fileChooser.startingFile,
+-                                                                       fileChooser.title, fileChooser.filters))
++                                                                       fileChooser.title, fileChooser.filters,
++                                                                       fileChooser.parent))
+     {
+         auto mainMon = Desktop::getInstance().getDisplays().getPrimaryDisplay()->userBounds.toNearestInt();
+ 

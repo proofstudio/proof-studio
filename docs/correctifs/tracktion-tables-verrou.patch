@@ -1,0 +1,45 @@
+diff --git a/modules/tracktion_engine/utilities/tracktion_Oscillators.cpp b/modules/tracktion_engine/utilities/tracktion_Oscillators.cpp
+index 965ea9fc37c..1cbff4dd08c 100644
+--- a/modules/tracktion_engine/utilities/tracktion_Oscillators.cpp
++++ b/modules/tracktion_engine/utilities/tracktion_Oscillators.cpp
+@@ -313,14 +313,23 @@ void MultiVoiceOscillator::process (juce::AudioBuffer<float>& buffer, int startS
+ 
+ //==============================================================================
+ static juce::Array<BandlimitedWaveLookupTables*> tableCache;
++// Proof makes the tables on a thread of its own while the message thread may already ask for them.
++static juce::CriticalSection tableCacheLock;
++// Each table kept for the process, so its count never falls to 0 while another thread finds it in the cache.
++static juce::ReferenceCountedArray<BandlimitedWaveLookupTables, juce::CriticalSection> keptTables;
+ 
+ BandlimitedWaveLookupTables::Ptr BandlimitedWaveLookupTables::getLookupTables (double sampleRate)
+ {
+-    for (auto table : tableCache)
+-        if (table->sampleRate == sampleRate)
+-            return table;
++    {
++        const juce::ScopedLock sl (tableCacheLock);
++
++        for (auto table : tableCache)
++            if (table->sampleRate == sampleRate)
++                return table;
++    }
+ 
+     Ptr table = new BandlimitedWaveLookupTables (sampleRate, 1024);
++    keptTables.add (table);
+     return table;
+ }
+ 
+@@ -352,11 +361,13 @@ BandlimitedWaveLookupTables::BandlimitedWaveLookupTables (double sr, int tableSi
+     auto elapsed = (juce::Time::getCurrentTime() - start);
+     DBG ("Generating waves: " + juce::String (elapsed.inMilliseconds()) + "ms");
+ 
++    const juce::ScopedLock sl (tableCacheLock);
+     tableCache.add (this);
+ }
+ 
+ BandlimitedWaveLookupTables::~BandlimitedWaveLookupTables()
+ {
++    const juce::ScopedLock sl (tableCacheLock);
+     tableCache.removeFirstMatchingValue (this);
+ }
+ 

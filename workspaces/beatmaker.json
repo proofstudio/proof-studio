@@ -1,0 +1,227 @@
+{
+  "$schema": "./schema/workspace.schema.json",
+  "schemaVersion": 1,
+  "id": "beatmaker",
+  "label": "ProofProd",
+  "description": "Production de beats : transport, navigateur de samples, toile, channel rack, chaîne de plugins, historique, copilote.",
+  "panels": [
+    "transport",
+    "tracks",
+    "browser",
+    "canvas",
+    "channel_rack",
+    "plugin_chain",
+    "mixer",
+    "history",
+    "direction",
+    "audio",
+    "kit",
+    "copilot",
+    "about"
+  ],
+  "layout": {
+    "bar": [
+      "transport"
+    ],
+    "pages": [
+      {
+        "panel": "browser",
+        "title": "Navigateur",
+        "open": true,
+        "x": 0,
+        "y": 0,
+        "width": 0.45,
+        "height": 1,
+        "compact": {
+          "width": 0.35
+        }
+      },
+      {
+        "panel": "canvas",
+        "title": "Toile",
+        "shortcut": "F5",
+        "open": true,
+        "x": 0.45,
+        "y": 0,
+        "width": 0.3,
+        "height": 0.62,
+        "compact": {
+          "x": 0.35,
+          "width": 0.4,
+          "height": 0.6
+        }
+      },
+      {
+        "panel": "channel_rack",
+        "title": "Rack",
+        "shortcut": "F6",
+        "open": true,
+        "x": 0.45,
+        "y": 0.62,
+        "width": 0.3,
+        "height": 0.38,
+        "compact": {
+          "x": 0.35,
+          "y": 0.6,
+          "width": 0.4,
+          "height": 0.4
+        }
+      },
+      {
+        "panel": "plugin_chain",
+        "title": "Plugins",
+        "tab": false,
+        "shortcut": "F8",
+        "open": false,
+        "x": 0.5,
+        "y": 0.1,
+        "width": 0.3,
+        "height": 0.6
+      },
+      {
+        "panel": "mixer",
+        "title": "Mixer",
+        "shortcut": "F10",
+        "open": false,
+        "x": 0.05,
+        "y": 0.3,
+        "width": 0.9,
+        "height": 0.7
+      },
+      {
+        "panel": "tracks",
+        "title": "Pistes",
+        "tab": false,
+        "shortcut": "F9",
+        "open": false,
+        "x": 0.05,
+        "y": 0.15,
+        "width": 0.4,
+        "height": 0.7
+      },
+      {
+        "panel": "direction",
+        "title": "Direction",
+        "tab": false,
+        "shortcut": "F11",
+        "open": false,
+        "x": 0.45,
+        "y": 0.1,
+        "width": 0.3,
+        "height": 0.6
+      },
+      {
+        "panel": "kit",
+        "title": "Kit",
+        "tab": false,
+        "open": false,
+        "x": 0.25,
+        "y": 0.1,
+        "width": 0.5,
+        "height": 0.75
+      },
+      {
+        "panel": "audio",
+        "title": "Audio",
+        "tab": false,
+        "shortcut": "F12",
+        "open": false,
+        "x": 0.35,
+        "y": 0.15,
+        "width": 0.32,
+        "height": 0.55
+      },
+      {
+        "panel": "history",
+        "title": "Historique",
+        "open": true,
+        "x": 0.75,
+        "y": 0,
+        "width": 0.25,
+        "height": 0.35,
+        "compact": {
+          "open": false
+        }
+      },
+      {
+        "panel": "copilot",
+        "title": "Proof",
+        "shortcut": "F4",
+        "open": true,
+        "x": 0.75,
+        "y": 0.35,
+        "width": 0.25,
+        "height": 0.65,
+        "compact": {
+          "y": 0,
+          "height": 1
+        }
+      },
+      {
+        "panel": "about",
+        "title": "À propos",
+        "tab": false,
+        "open": false,
+        "x": 0.3,
+        "y": 0.1,
+        "width": 0.4,
+        "height": 0.75
+      }
+    ]
+  },
+  "commands": [
+    "transport.play",
+    "transport.stop",
+    "transport.set_position",
+    "project.undo",
+    "project.redo",
+    "track.add",
+    "track.remove",
+    "track.set_volume",
+    "track.set_muted",
+    "clip.create_midi",
+    "note.add",
+    "note.remove",
+    "note.move",
+    "note.resize",
+    "plugin.insert",
+    "plugin.remove",
+    "plugin.move",
+    "plugin.set_bypassed",
+    "track.set_pan",
+    "track.rename",
+    "note.quantize",
+    "note.transpose",
+    "note.set_velocity",
+    "note.set_lyrics",
+    "tempo.set_bpm",
+    "transport.set_loop",
+    "plugin.set_parameter",
+    "pattern.create",
+    "pattern.place",
+    "pattern.add_track",
+    "pattern.set_length",
+    "track.set_channel_pitch",
+    "pattern.rename",
+    "pattern.remove",
+    "placement.move",
+    "placement.trim",
+    "placement.remove",
+    "transport.set_mode",
+    "track.set_sample",
+    "audio.place",
+    "audio.move",
+    "audio.remove",
+    "bus.add",
+    "track.set_output",
+    "track.set_send",
+    "track.remove_send",
+    "track.set_solo",
+    "track.set_role"
+  ],
+  "services": [
+    "mcp",
+    "harmony",
+    "ia_provider"
+  ]
+}

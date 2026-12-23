@@ -1,0 +1,22 @@
+diff --git a/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp b/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp
+index 80f9ef9..b9e48b6 100644
+--- a/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp
++++ b/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp
+@@ -813,8 +813,15 @@ void AudioDeviceManager::setCurrentAudioDeviceType (const String& type, bool tre
+             if (currentAudioDevice != nullptr)
+             {
+                 closeAudioDevice();
+-                Thread::sleep (1500); // allow a moment for OS devices to sort themselves out, to help
+-                                      // avoid things like DirectSound/ASIO clashes
++
++                // Proof Studio (docs/correctifs/juce-pause-pilote.patch): on the message thread, 1.5 s of a
++                // frozen screen at each switch of driver, a headset lost in exclusive mode falling back on the
++                // shared one included. Only DirectSound and ASIO clash; WASAPI's three modes do not.
++                const auto clashes = [] (const String& t) { return t == "DirectSound" || t == "ASIO"; };
++
++                if (clashes (type) || clashes (currentDeviceType))
++                    Thread::sleep (1500); // allow a moment for OS devices to sort themselves out, to help
++                                          // avoid things like DirectSound/ASIO clashes
+             }
+ 
+             currentDeviceType = type;

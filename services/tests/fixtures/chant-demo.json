@@ -1,0 +1,14 @@
+{"bpm": 140.0, "lang": "en", "notes": [
+  {"start": 0.0, "length": 0.75, "pitch": 64, "syllable": "I", "word": "I"},
+  {"start": 0.75, "length": 0.75, "pitch": 62, "syllable": "keep", "word": "keep"},
+  {"start": 1.5, "length": 0.75, "pitch": 60, "syllable": "the", "word": "the"},
+  {"start": 2.5, "length": 0.75, "pitch": 57, "syllable": "light", "word": "light"},
+  {"start": 4.0, "length": 0.75, "pitch": 60, "syllable": "on", "word": "on"},
+  {"start": 4.75, "length": 0.75, "pitch": 62, "syllable": "for", "word": "for"},
+  {"start": 5.5, "length": 0.75, "pitch": 64, "syllable": "you", "word": "you"},
+  {"start": 8.0, "length": 0.75, "pitch": 67, "syllable": "when", "word": "when"},
+  {"start": 8.75, "length": 0.75, "pitch": 64, "syllable": "the", "word": "the"},
+  {"start": 9.5, "length": 0.75, "pitch": 62, "syllable": "night", "word": "night"},
+  {"start": 12.0, "length": 0.75, "pitch": 60, "syllable": "comes", "word": "comes"},
+  {"start": 13.5, "length": 0.75, "pitch": 57, "syllable": "down", "word": "down"}
+]}

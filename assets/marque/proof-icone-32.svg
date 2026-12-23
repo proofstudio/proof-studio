@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Proof Studio">
+  <!-- Variante pour 24 à 32 px : trait plus épais, sans le point d'accent. -->
+  <rect x="10" y="10" width="180" height="180" rx="44" fill="#1B2333"/>
+  <path d="M44 104 C 54 104, 56 84, 64 84 S 74 124, 82 124 S 90 96, 96 100 L 112 120 L 156 70" fill="none" stroke="#F7F5F0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,400 @@
+# The French of the code that no screen shows, for rule 10 (scripts/textes.py): « file: text », or « file: * » when
+# all of the file is so. `python scripts/textes.py` prints the lines to add; a line nothing needs any more fails.
+# A text of the screen never comes here: it goes in tr("…"), and its English in core/domain/anglais.txt.
+
+# What the model reads: the descriptions of the copilot's tools, in French, the words its bench judged.
+core/domain/src/copilot/Tools.cpp: *
+core/ui/src/model/TerminalFolder.cpp: # Proof Studio\n\nTu es dans le terminal de Proof Studio, un logiciel de musique ouvert sur cette machine. Quand la personne parle de son morceau, d'une piste, de drums, de notes, du mixage ou du tempo, il s'agit du projet ouvert dans Proof.\n\n- Passe par les outils du serveur MCP « proof ». À la première demande, appelle ensemble, dans le même tour, `consignes`, `lire_projet` et `commandes`. Le projet ouvert est ce que rend `lire_projet`, aucun fichier de ce dossier.\n- Une demande vague, ou qui se comprend de deux façons (sur quoi ? dans quel sens ? combien ?) : pose une question courte et n'applique rien. Ne devine pas à sa place. Une demande claire se fait sans rien redemander.\n- « Comment je fais… ? » est une question : lis `gestes` et réponds avec le geste exact. `montrer` seulement quand la personne demande qu'on lui montre, lui apprenne ou la guide.\n- N'ouvre ni ne modifie aucun fichier de projet de Proof, et ne lance aucun autre logiciel (un autre DAW, Blender) pour une demande de musique.\n- Tu réponds dans une fenêtre étroite, à côté du morceau : une phrase ou deux, sans tableau. Proof écrit lui-même ce qui a été fait.\n- Si les outils « proof » manquent : dis à la personne de te relancer par le menu au-dessus du terminal, dans Proof. Si Proof répond qu'il n'est pas ouvert, dis-lui de l'ouvrir.\n\nProof réécrit ce fichier à chaque lancement.\n
+
+# A table of the developer's, printed by a test: no screen shows it.
+core/domain/src/copilot/MixingReadiness.cpp: *
+
+# The French words the rules read in a phrase that is typed or said, their English beside them in the same file.
+core/domain/src/generation/Constraints.cpp: do
+core/domain/src/generation/Constraints.cpp: ré
+core/domain/src/generation/Constraints.cpp: mi
+core/domain/src/generation/Constraints.cpp: fa
+core/domain/src/generation/Constraints.cpp: sol
+core/domain/src/generation/Constraints.cpp: la
+core/domain/src/generation/Constraints.cpp: si
+core/domain/src/generation/Constraints.cpp: dièse
+core/domain/src/generation/Constraints.cpp: bémol
+core/domain/src/generation/Constraints.cpp: mineur
+core/domain/src/generation/Constraints.cpp: majeur
+core/domain/src/generation/Constraints.cpp: noires
+core/domain/src/generation/Constraints.cpp: croches
+core/domain/src/generation/Constraints.cpp: doubles
+core/domain/src/generation/Constraints.cpp: clair
+core/domain/src/generation/Constraints.cpp: aéré
+core/domain/src/generation/Constraints.cpp: léger
+core/domain/src/generation/Constraints.cpp: moyen
+core/domain/src/generation/Constraints.cpp: chargé
+core/domain/src/generation/Constraints.cpp: grave
+core/domain/src/generation/Constraints.cpp: medium
+core/domain/src/generation/Constraints.cpp: médium
+core/domain/src/generation/Constraints.cpp: aigu
+core/domain/src/generation/Constraints.cpp: aiguë
+core/domain/src/generation/Constraints.cpp: mélodie
+core/domain/src/generation/Constraints.cpp: basse
+core/domain/src/generation/Constraints.cpp: accords
+core/domain/src/generation/Constraints.cpp: rythme
+core/domain/src/generation/Constraints.cpp: batterie
+core/domain/src/generation/Constraints.cpp: boucle
+core/domain/src/generation/Constraints.cpp: répété
+core/domain/src/generation/Constraints.cpp: varié
+core/domain/src/generation/Constraints.cpp: variée
+core/domain/src/generation/Constraints.cpp: libre
+core/domain/src/generation/Transform.cpp: moins carré
+core/domain/src/generation/Transform.cpp: plus sombre
+core/domain/src/generation/Transform.cpp: sombre
+core/domain/src/generation/Transform.cpp: plus triste
+core/domain/src/generation/Transform.cpp: plus grave
+core/domain/src/generation/Transform.cpp: plus clair
+core/domain/src/generation/Transform.cpp: plus lumineux
+core/domain/src/generation/Transform.cpp: lumineux
+core/domain/src/generation/Transform.cpp: plus joyeux
+core/domain/src/generation/Transform.cpp: clair
+core/domain/src/generation/Transform.cpp: plus rythmé
+core/domain/src/generation/Transform.cpp: rythmé
+core/domain/src/generation/Transform.cpp: plus de notes
+core/domain/src/generation/Transform.cpp: plus énergique
+core/domain/src/generation/Transform.cpp: énergique
+core/domain/src/generation/Transform.cpp: plus dense
+core/domain/src/generation/Transform.cpp: plus calme
+core/domain/src/generation/Transform.cpp: plus simple
+core/domain/src/generation/Transform.cpp: épure
+core/domain/src/generation/Transform.cpp: moins de notes
+core/domain/src/generation/Transform.cpp: légère
+core/domain/src/generation/Transform.cpp: léger
+core/domain/src/generation/Transform.cpp: garde les notes
+core/domain/src/generation/Transform.cpp: garde les hauteurs
+core/domain/src/generation/Transform.cpp: mêmes notes
+core/domain/src/generation/Transform.cpp: mêmes hauteurs
+core/domain/src/generation/Transform.cpp: change le rythme
+core/domain/src/generation/Transform.cpp: autre rythme
+core/domain/src/generation/Transform.cpp: garde le rythme
+core/domain/src/generation/Transform.cpp: même rythme
+core/domain/src/generation/Transform.cpp: change les notes
+core/domain/src/generation/Transform.cpp: autres notes
+core/domain/src/generation/Transform.cpp: change les hauteurs
+core/domain/src/generation/Transform.cpp: autre mélodie
+core/domain/src/kit/Replace.cpp: moins sombre
+core/domain/src/kit/Replace.cpp: moins mat
+core/domain/src/kit/Replace.cpp: moins clair
+core/domain/src/kit/Replace.cpp: moins claire
+core/domain/src/kit/Replace.cpp: moins brillant
+core/domain/src/kit/Replace.cpp: moins brillante
+core/domain/src/kit/Replace.cpp: moins long
+core/domain/src/kit/Replace.cpp: moins longue
+core/domain/src/kit/Replace.cpp: moins court
+core/domain/src/kit/Replace.cpp: moins courte
+core/domain/src/kit/Replace.cpp: moins aigu
+core/domain/src/kit/Replace.cpp: moins aiguë
+core/domain/src/kit/Replace.cpp: moins grave
+core/domain/src/kit/Replace.cpp: moins agressif
+core/domain/src/kit/Replace.cpp: moins agressive
+core/domain/src/kit/Replace.cpp: moins dur
+core/domain/src/kit/Replace.cpp: moins dure
+core/domain/src/kit/Replace.cpp: moins de réverb
+core/domain/src/kit/Replace.cpp: moins de reverb
+core/domain/src/kit/Replace.cpp: moins de réverbération
+core/domain/src/kit/Replace.cpp: sans réverb
+core/domain/src/kit/Replace.cpp: sans reverb
+core/domain/src/kit/Replace.cpp: moins de pièce
+core/domain/src/kit/Replace.cpp: plus clair
+core/domain/src/kit/Replace.cpp: plus claire
+core/domain/src/kit/Replace.cpp: plus brillant
+core/domain/src/kit/Replace.cpp: plus brillante
+core/domain/src/kit/Replace.cpp: plus sombre
+core/domain/src/kit/Replace.cpp: plus mat
+core/domain/src/kit/Replace.cpp: plus mate
+core/domain/src/kit/Replace.cpp: plus étouffé
+core/domain/src/kit/Replace.cpp: plus étouffée
+core/domain/src/kit/Replace.cpp: plus feutré
+core/domain/src/kit/Replace.cpp: plus feutrée
+core/domain/src/kit/Replace.cpp: plus court
+core/domain/src/kit/Replace.cpp: plus courte
+core/domain/src/kit/Replace.cpp: plus bref
+core/domain/src/kit/Replace.cpp: plus brève
+core/domain/src/kit/Replace.cpp: plus long
+core/domain/src/kit/Replace.cpp: plus longue
+core/domain/src/kit/Replace.cpp: plus grave
+core/domain/src/kit/Replace.cpp: plus bas
+core/domain/src/kit/Replace.cpp: plus basse
+core/domain/src/kit/Replace.cpp: plus aigu
+core/domain/src/kit/Replace.cpp: plus aiguë
+core/domain/src/kit/Replace.cpp: plus haut
+core/domain/src/kit/Replace.cpp: plus haute
+core/domain/src/kit/Replace.cpp: plus doux
+core/domain/src/kit/Replace.cpp: plus douce
+core/domain/src/kit/Replace.cpp: plus sec
+core/domain/src/kit/Replace.cpp: plus sèche
+core/domain/src/kit/Replace.cpp: comme celui-ci
+core/domain/src/kit/Replace.cpp: comme celui ci
+core/domain/src/kit/Replace.cpp: comme lui
+core/domain/src/kit/Replace.cpp: du même genre
+core/domain/src/kit/Replace.cpp: dans le même genre
+core/domain/src/kit/Replace.cpp: qui glisse
+core/domain/src/kit/Replace.cpp: épais
+core/domain/src/kit/Replace.cpp: épaisse
+core/domain/src/kit/Replace.cpp: une
+core/domain/src/kit/Replace.cpp: la
+core/domain/src/kit/Replace.cpp: très
+core/domain/src/kit/Replace.cpp: ça
+core/domain/src/kit/Replace.cpp: plutôt
+core/domain/src/kit/Replace.cpp: son
+core/domain/src/kit/Replace.cpp: basse
+core/domain/src/base/BeatReading.cpp: une
+core/domain/src/base/BeatReading.cpp: son
+core/domain/src/base/BeatReading.cpp: mesure
+core/domain/src/base/BeatReading.cpp: mesures
+core/domain/src/base/BeatReading.cpp: mineur
+core/domain/src/base/BeatReading.cpp: majeur
+core/domain/src/base/BeatReading.cpp: do
+core/domain/src/base/BeatReading.cpp: mi
+core/domain/src/base/BeatReading.cpp: fa
+core/domain/src/base/BeatReading.cpp: sol
+core/domain/src/base/BeatReading.cpp: la
+core/domain/src/base/BeatReading.cpp: si
+core/domain/src/base/BeatReading.cpp: batterie
+core/domain/src/base/BeatReading.cpp: rythme
+core/domain/src/base/BeatReading.cpp: plaît
+core/domain/src/base/BeatReading.cpp: sombre
+core/domain/src/base/BeatReading.cpp: court
+core/ui/src/model/Guide.cpp: é
+core/ui/src/model/Guide.cpp: è
+core/ui/src/model/Guide.cpp: ê
+core/ui/src/model/Guide.cpp: ë
+core/ui/src/model/Guide.cpp: à
+core/ui/src/model/Guide.cpp: â
+core/ui/src/model/Guide.cpp: î
+core/ui/src/model/Guide.cpp: ï
+core/ui/src/model/Guide.cpp: ô
+core/ui/src/model/Guide.cpp: û
+core/ui/src/model/Guide.cpp: ù
+core/ui/src/model/Guide.cpp: ç
+core/ui/src/model/Guide.cpp: É
+core/ui/src/model/Guide.cpp: È
+core/ui/src/model/Guide.cpp: À
+core/ui/src/model/Guide.cpp: Ç
+core/ui/src/model/Guide.cpp: la
+core/ui/src/model/Guide.cpp: une
+core/ui/src/model/Guide.cpp: do
+core/ui/src/model/Guide.cpp: ou est
+core/ui/src/model/Guide.cpp: ou se trouve
+core/ui/src/model/Guide.cpp: batterie
+core/ui/src/model/Guide.cpp: rythme
+core/ui/src/model/Guide.cpp: voix
+core/ui/src/model/Guide.cpp: son
+core/ui/src/model/SampleSearch.cpp: do
+core/ui/src/model/SampleSearch.cpp: ré
+core/ui/src/model/SampleSearch.cpp: mi
+core/ui/src/model/SampleSearch.cpp: fa
+core/ui/src/model/SampleSearch.cpp: sol
+core/ui/src/model/SampleSearch.cpp: la
+core/ui/src/model/SampleSearch.cpp: si
+core/ui/src/model/SampleSearch.cpp: charleys
+core/ui/src/model/SampleSearch.cpp: percussions
+core/ui/src/model/SampleSearch.cpp: sombre
+core/ui/src/model/SampleSearch.cpp: clair
+core/ui/src/model/SampleSearch.cpp: court
+core/ui/src/model/SampleSearch.cpp: boucle
+core/ui/src/model/DoorSamples.cpp:  : 
+core/ui/src/model/DoorSamples.cpp: do
+core/ui/src/model/DoorSamples.cpp: ré
+core/ui/src/model/DoorSamples.cpp: mi
+core/ui/src/model/DoorSamples.cpp: fa
+core/ui/src/model/DoorSamples.cpp: sol
+core/ui/src/model/DoorSamples.cpp: la
+core/ui/src/model/DoorSamples.cpp: si
+core/ui/src/model/DoorSamples.cpp:  dièse
+core/ui/src/model/DoorSamples.cpp:  bémol
+core/ui/src/model/DoorSamples.cpp: mesure
+core/ui/src/model/DoorSamples.cpp: boucle
+core/ui/src/model/EffectChoices.cpp: à
+core/ui/src/model/EffectChoices.cpp: â
+core/ui/src/model/EffectChoices.cpp: ç
+core/ui/src/model/EffectChoices.cpp: è
+core/ui/src/model/EffectChoices.cpp: é
+core/ui/src/model/EffectChoices.cpp: ê
+core/ui/src/model/EffectChoices.cpp: ë
+core/ui/src/model/EffectChoices.cpp: î
+core/ui/src/model/EffectChoices.cpp: ï
+core/ui/src/model/EffectChoices.cpp: ô
+core/ui/src/model/EffectChoices.cpp: ù
+core/ui/src/model/EffectChoices.cpp: û
+core/ui/src/model/EffectChoices.cpp: À
+core/ui/src/model/EffectChoices.cpp: Â
+core/ui/src/model/EffectChoices.cpp: Ç
+core/ui/src/model/EffectChoices.cpp: È
+core/ui/src/model/EffectChoices.cpp: É
+core/ui/src/model/EffectChoices.cpp: Ê
+core/ui/src/model/EffectChoices.cpp: Î
+core/ui/src/model/EffectChoices.cpp: Ô
+core/ui/src/model/EffectChoices.cpp: Û
+core/ui/src/model/MixSummary.cpp: (?:avec )?(?:un |une |l'|d')?amount (?:de |à |= ?)?(\d(?:[.,]\d+)?)
+core/ui/src/model/MixSummary.cpp: \\b([Ll])(?:e groupe|e stem|es) (?:« ?)?
+core/ui/src/model/MixSummary.cpp: \\b(?: ?»)?
+core/ui/src/model/MixSummary.cpp: «
+core/ui/src/model/MixSummary.cpp: »
+core/ui/src/panels/BrowserPanel.cpp: charleys
+core/ui/src/panels/BrowserPanel.cpp: percussions
+core/ui/src/panels/BrowserPanel.cpp: court
+core/ui/src/panels/BrowserPanel.cpp: sombre
+core/ui/src/panels/BrowserPanel.cpp: clair
+core/ui/src/panels/BrowserPanel.cpp: boucle
+core/domain/src/copilot/DoorTools.cpp:  : 
+core/domain/src/copilot/DoorTools.cpp: basse
+
+# The French words read in the name of a file, a channel or a folder.
+core/domain/src/kit/Loop.cpp: mineur
+core/domain/src/kit/Loop.cpp: majeur
+core/domain/src/kit/Loop.cpp: do
+core/domain/src/kit/Loop.cpp: ré
+core/domain/src/kit/Loop.cpp: mi
+core/domain/src/kit/Loop.cpp: fa
+core/domain/src/kit/Loop.cpp: sol
+core/domain/src/kit/Loop.cpp: la
+core/domain/src/kit/Loop.cpp: si
+core/domain/src/kit/Loop.cpp: boucle
+core/domain/src/kit/Features.cpp: percussions
+core/domain/src/kit/Features.cpp: mesure de sample illisible : 
+core/domain/src/tidy/Roles.cpp: charleston
+core/domain/src/tidy/Roles.cpp: batterie
+core/domain/src/tidy/Roles.cpp: basse
+core/domain/src/tidy/Roles.cpp: mélod
+core/domain/src/tidy/Roles.cpp: voix
+core/domain/src/generation/Generator.cpp: basse
+core/domain/src/generation/Generator.cpp: mélod
+core/domain/src/generation/Learning.cpp: basse
+core/domain/src/generation/Learning.cpp: mélod
+core/domain/src/base/Base.cpp: batterie
+core/domain/src/transcription/Laying.cpp: Voix
+core/domain/src/transcription/Laying.cpp: Le reste
+core/domain/src/transcription/Laying.cpp: Basse
+core/domain/src/transcription/Laying.cpp: Batterie
+
+# What a drum pattern was written from: a note for who maintains the table, never shown.
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention trap : caisse claire au troisième temps (demi-temps), charleys en croches, un roulement de triples-croches en fin de phrase
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention trap : charleys en doubles-croches et un triolet de triples-croches, une caisse claire fantôme avant la reprise
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention drill : caisse claire au troisième temps et une seconde en fin de deuxième mesure, charleys groupés 3-3-2, kicks rares et décalés
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention drill : charleys en groupes de trois qui glissent sur la mesure, une caisse claire fantôme avant le troisième temps
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention boom bap : caisse claire aux temps 2 et 4, charleys en croches, un swing de 58 % à la manière d'une MPC
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention boom bap : kick qui répond sur le contretemps, un charley ouvert en fin de mesure, un rimshot fantôme
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention afrobeats : kick en tresillo (3-3-2), claps aux temps 2 et 4, shaker serré, percussion en réponse
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention afrobeats : percussion en 3-3-2 qui se déplace à la seconde mesure, caisse claire précédée d'un fantôme
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention pop dansante : kick à chaque temps, clap aux temps 2 et 4, charley ouvert sur les contretemps
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention pop : kick aux temps 1 et 3, caisse claire aux temps 2 et 4, charleys en croches, une caisse claire doublée en fin de phrase
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention lo-fi : charleys en doubles-croches avec fantômes, un swing lâche (61 %), caisse claire aux temps 2 et 4
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention lo-fi : kick paresseux, rimshot fantôme, charleys en croches qui se pressent en fin de phrase
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention de la drill française : caisse claire au troisième temps, kicks qui suivent la 808, charleys 3-3-2 avec un roulement
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention de la drill française : kicks décalés, une caisse claire fantôme en fin de phrase, charleys coupés de roulements et de triolets
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention du dembow : kick sur chaque temps, caisse claire sur le quatrième et le septième seizième de chaque demi-mesure, charleys en croches
+core/domain/src/base/Drums.cpp: écrit par Claude d'après la convention du dembow : le même squelette, un charley ouvert sur le contretemps et une relance en fin de deuxième mesure
+
+# The names of the sections in the table of the forms, for who reads it: the beat names its patterns apart.
+core/domain/src/base/Beat.cpp: Couplet
+core/domain/src/base/Beat.cpp: Refrain
+
+# Kept words: a value in a file of settings or in a project, an identifier, a key of the keyboard.
+core/domain/src/mix/Decision.cpp: règles
+core/domain/src/copilot/SongReading.cpp: pont
+core/domain/src/live/TypingKeyboard.cpp: é
+core/domain/src/live/TypingKeyboard.cpp: è
+core/domain/src/live/TypingKeyboard.cpp: ç
+core/domain/src/live/TypingKeyboard.cpp: à
+core/ui/include/daw/ui/model/Magnet.h: Mesure
+core/ui/include/daw/ui/model/Magnet.h: Aucun
+core/ui/src/model/Assistants.cpp: @echo off\r\ncall \"%DAW_IA_PROGRAMME%\" -s read-only -a never --disable shell_tool --disable apps --disable plugins --disable multi_agent -c \"web_search='disabled'\" -c \"mcp_servers.proof.command='%DAW_IA_PYTHON%'\" -c \"mcp_servers.proof.args=['-m','daw_services','mcp']\" -c \"mcp_servers.proof.env.DAW_IA_MCP_FICHIER='%DAW_IA_MCP_FICHIER%'\" -c \"mcp_servers.proof.env.DAW_IA_TERMINAL='%DAW_IA_TERMINAL%'\" -c \"mcp_servers.proof.default_tools_approval_mode='approve'\" -c \"mcp_servers.proof.startup_timeout_sec=60\" -c \"mcp_servers.proof.tool_timeout_sec=600\"\r\n
+core/ui/src/model/Assistants.cpp: @echo off\r\ncall \"%DAW_IA_PROGRAMME%\" --strict-mcp-config --mcp-config \"%~dp0.mcp.json\" --allowedTools mcp__proof --tools \"\"\r\n
+core/ui/src/model/Assistants.cpp: @echo off\r\ncall \"%DAW_IA_PROGRAMME%\" --settings \"%~dp0antigravity.json\"\r\n
+
+# The refusals of the bus and of the formats, in English already.
+core/domain/src/Ids.cpp: identifier overflows 128 bits
+core/domain/src/command/CommandQueue.cpp: the command queue is closed
+core/domain/src/generation/Continuation.cpp: a suite request misses a field
+core/domain/src/generation/Continuation.cpp: a suite request needs row, harmony and constraints
+core/domain/src/generation/Continuation.cpp: a suite request's constraints are resolved: every field is given
+core/domain/src/generation/Continuation.cpp: a suite request is out of range
+core/domain/src/project/Automation.cpp: automation points are sorted, one per beat
+core/domain/src/project/Automation.cpp: points must be an array
+core/domain/src/project/ProjectState.cpp: that route would come back to where it starts
+core/ui/src/model/CopilotRequest.cpp: the generator has nothing to propose in this range
+core/app/src/CopilotBridge.cpp: mesure
+core/app/src/CopilotBridge.cpp: the application did not answer in time
+
+# The menu « Langue », which says each language in its own words.
+core/ui/src/TitleBarView.cpp: Français
+core/ui/src/TitleBarView.cpp: Langue (Language)
+core/ui/src/TitleBarView.cpp: Language (Langue)
+
+# What only the journal, a crash report or Windows reads: the names of threads, windows, plugins and files.
+core/app/src/Main.cpp: fenêtre
+core/engine/include/daw/engine/FluxTap.h: DAW IA flux
+core/engine/include/daw/engine/FluxTap.h: Flux
+core/engine/include/daw/engine/LimiterPlugin.h: Limiteur
+core/engine/include/daw/engine/PassingCard.h: Carte d'essai
+core/engine/include/daw/engine/PassingCard.h: Carte d'essai (Proof)
+core/engine/src/AudioOutputKeeper.cpp:  ; 
+core/engine/src/EngineHost.cpp: aucune
+core/engine/src/EngineHost.cpp:  voies sur 
+core/engine/src/EngineHost.cpp:  ; sortie « 
+core/engine/src/EngineHost.cpp:  », 
+core/engine/src/EngineHost.cpp:  ; entrée « 
+core/engine/src/EngineHost.cpp:  ; 
+core/engine/src/EngineHost.cpp:  Hz, tampon 
+core/engine/src/EngineHost.cpp: , latence de sortie 
+core/engine/src/PassingCard.cpp: DAW IA carte d'essai
+core/engine/src/isolation/RemotePluginInstance.cpp: Proof - hotes des plugins
+core/host/src/Host.cpp: aucun plugin
+core/app/src/CrashGuard.cpp: dernière commande : 
+core/app/src/CrashGuard.cpp: aucune
+core/app/src/CrashGuard.cpp:  à 
+core/app/src/CrashGuard.cpp: std::terminate : une exception C++ n'a été rattrapée nulle part
+core/app/src/CrashGuard.cpp: exécuté
+core/app/src/CrashGuard.cpp: annulé
+core/app/src/CrashGuard.cpp: rétabli
+core/app/src/MixSession.cpp: mix: master avant 
+core/app/src/MixSession.cpp:  dBTP ; après l'essai 
+core/app/src/MixSession.cpp:  dBTP ; mesure 
+core/app/src/MixSession.cpp:  s ; décidé par 
+core/app/src/MixSession.cpp:  en entrée, 
+core/app/src/MixSession.cpp:  en sortie
+core/app/src/ProcessOutput.cpp: Proof sortie d'un service
+core/app/src/RawKeyboard.cpp: DAW IA clavier
+core/app/src/StemSeparation.cpp: basse
+core/app/src/StemSeparation.cpp: batterie
+core/app/src/StemSession.cpp: Caisse claire.wav
+core/app/src/StemSession.cpp: Charley fermé.wav
+core/app/src/StemSinging.cpp: voix
+core/app/src/VoiceService.cpp: voix
+core/app/src/VoiceService.cpp: absent
+core/app/src/Installed.cpp: batterie
+
+# The verifications' own words, the names of the files of the demonstration in both languages, the values of
+# the settings, the menu « Langue ».
+core/app/src/DemoProject.cpp: *
+core/app/src/Main.cpp: sombre
+core/app/src/Main.cpp: DAW IA/anthropic (vérification)
+core/app/src/Main.cpp: DAW IA/runpod (vérification)
+core/app/src/Main.cpp: Copie.dawproj
+core/app/src/Main.cpp: sound card, flux, clock
+core/app/src/Main.cpp: Essai
+core/app/src/Main.cpp: "confirm":"retire une piste","commands":[{"type":"track.remove","payload":
+core/app/src/Main.cpp: Démonstration
+core/app/src/Main.cpp: Démonstration (sons)
+core/app/src/Main.cpp:  --langue en
+core/app/src/Main.cpp: Application Support
+core/app/src/Main.cpp: Français
+core/app/src/Main.cpp: Français au prochain lancement
+core/app/src/Main.cpp: Relancer
+core/app/src/Main.cpp: batterie
+core/app/src/Main.cpp: voix
+core/app/src/Main.cpp: Sans titre*.dawproj;Untitled*.dawproj
+core/app/src/Main.cpp: temps
+core/app/src/Main.cpp: mesures
+
+# Names laid in one language, found on a screen that speaks the other: read in both.
+core/app/src/GuideView.cpp: Caisse claire
+core/app/src/GuideView.cpp: Mélodie
+core/app/src/Main.cpp: la démonstration

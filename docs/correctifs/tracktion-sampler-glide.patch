@@ -1,0 +1,174 @@
+diff --git a/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.cpp b/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.cpp
+index d8c849be968..86716e18a7e 100644
+--- a/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.cpp
++++ b/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.cpp
+@@ -43,9 +43,94 @@ public:
+         playbackRatio = hz / juce::MidiMessage::getMidiNoteInHertz (keyNote);
+         playbackRatio *= file.getSampleRate() / sampleRate;
+         samplesLeftToPlay = playbackRatio > 0 ? (1 + (int) (lengthInSamples / playbackRatio)) : 0;
++        sourceLength = lengthInSamples;
++        ratioPerHz = file.getSampleRate() / sampleRate / juce::MidiMessage::getMidiNoteInHertz (keyNote);
++    }
++
++    // Proof: the sound goes on, from its pitch to `midiNote`'s, starting `delay` samples into
++    // the block and lasting `length` samples, its pitch moving evenly in semitones, as FL's slide.
++    void glideTo (int midiNote, int delay, int length)
++    {
++        note = midiNote;
++        targetRatio = juce::MidiMessage::getMidiNoteInHertz (midiNote) * ratioPerHz;
++        glideDelay = std::max (0, delay);
++        glideLeft = std::max (1, length);
++        glideFactor = std::pow (targetRatio / playbackRatio, 1.0 / glideLeft);
+     }
+ 
+     void addNextBlock (juce::AudioBuffer<float>& outBuffer, int startSamp, int numSamples)
++    {
++        if (glideDelay > 0 || glideLeft > 0)
++            addGliding (outBuffer, startSamp, numSamples);
++        else
++            addPlain (outBuffer, startSamp, numSamples);
++    }
++
++    // A gliding sound is read in short steps, its ratio moved between them, what is left of it counted
++    // again at each: a ratio that grows would read past the sound, one that falls would cut its tail.
++    void addGliding (juce::AudioBuffer<float>& outBuffer, int startSamp, int numSamples)
++    {
++        static constexpr int glideStep = 32;
++
++        if (offset < 0)
++        {
++            const int num = std::min (-offset, numSamples);
++            startSamp += num;
++            numSamples -= num;
++            offset += num;
++            glideDelay = std::max (0, glideDelay - num);
++        }
++
++        while (numSamples > 0 && (glideDelay > 0 || glideLeft > 0))
++        {
++            // An open-ended sound plays to its end; another keeps what a note-off left it.
++            const int bound = std::max (0, (int) ((sourceLength - offset) / playbackRatio));
++            samplesLeftToPlay = openEnded ? bound : std::min (samplesLeftToPlay, bound);
++            const int chunk = std::min ({ glideDelay > 0 ? glideDelay : glideStep, numSamples, samplesLeftToPlay });
++
++            if (chunk <= 0)
++                break;
++
++            int numUsed = 0;
++
++            for (int i = std::min (2, outBuffer.getNumChannels()); --i >= 0;)
++                numUsed = resampler[i].processAdding (playbackRatio,
++                                                      audioData.getReadPointer (std::min (i, audioData.getNumChannels() - 1), offset),
++                                                      outBuffer.getWritePointer (i, startSamp),
++                                                      chunk,
++                                                      gains[i]);
++
++            offset += numUsed;
++            startSamp += chunk;
++            numSamples -= chunk;
++            samplesLeftToPlay -= chunk;
++
++            if (glideDelay > 0)
++            {
++                glideDelay -= chunk;
++            }
++            else
++            {
++                const int steps = std::min (chunk, glideLeft);
++                glideLeft -= steps;
++                playbackRatio = glideLeft > 0 ? playbackRatio * std::pow (glideFactor, steps) : targetRatio;
++            }
++        }
++
++        // The sound may end before its glide does.
++        glideDelay = 0;
++
++        if (numSamples > 0)
++            glideLeft = 0;
++
++        const int bound = std::max (0, (int) ((sourceLength - offset) / playbackRatio));
++        samplesLeftToPlay = openEnded ? bound : std::max (0, std::min (samplesLeftToPlay, bound));
++
++        if (numSamples > 0)
++            addPlain (outBuffer, startSamp, numSamples);
++    }
++
++    void addPlain (juce::AudioBuffer<float>& outBuffer, int startSamp, int numSamples)
+     {
+         jassert (! isFinished);
+ 
+@@ -138,6 +223,8 @@ public:
+     float lastVals[4] = { 0, 0, 0, 0 };
+     float startFade = 1.0f;
+     bool openEnded, isFinished = false;
++    double sourceLength = 0, ratioPerHz = 0, targetRatio = 1.0, glideFactor = 1.0;
++    int glideDelay = 0, glideLeft = 0;
+ 
+ private:
+     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SampledNote)
+@@ -306,6 +393,8 @@ void SamplerPlugin::applyToBuffer (const PluginRenderContext& fc)
+                 highlightedNotes.clear();
+             }
+ 
++            glideArmedAt = -1;
++
+             for (auto& m : *fc.bufferForMidiMessages)
+             {
+                 if (m.isNoteOn())
+@@ -313,6 +402,27 @@ void SamplerPlugin::applyToBuffer (const PluginRenderContext& fc)
+                     const int note = m.getNoteNumber();
+                     const int noteTimeSample = juce::roundToInt (m.getTimeStamp() * sampleRate);
+ 
++                    // Proof: a note told to glide starts no sound; the one that rings last
++                    // goes to its pitch. When nothing rings, it plays as any note.
++                    if (glideArmedAt == noteTimeSample)
++                    {
++                        glideArmedAt = -1;
++                        SampledNote* ringing = nullptr;
++
++                        // Not a sound struck at this same sample, as the other notes of a chord.
++                        for (int i = playingNotes.size(); --i >= 0 && ringing == nullptr;)
++                            if (auto sn = playingNotes.getUnchecked (i);
++                                ! sn->isFinished && sn->samplesLeftToPlay > 0 && sn->offset != -noteTimeSample)
++                                ringing = sn.get();
++
++                        if (ringing != nullptr)
++                        {
++                            ringing->glideTo (note, noteTimeSample, juce::roundToInt (portamentoSteps * 0.02 * sampleRate));
++                            highlightedNotes.setBit (note);
++                            continue;
++                        }
++                    }
++
+                     for (auto playingNote : playingNotes)
+                     {
+                         if (playingNote->note == note && ! playingNote->openEnded)
+@@ -369,6 +479,14 @@ void SamplerPlugin::applyToBuffer (const PluginRenderContext& fc)
+                     playingNotes.clear();
+                     highlightedNotes.clear();
+                 }
++                else if (m.isControllerOfType (5))
++                {
++                    portamentoSteps = m.getControllerValue();
++                }
++                else if (m.isControllerOfType (84))
++                {
++                    glideArmedAt = juce::roundToInt (m.getTimeStamp() * sampleRate);
++                }
+             }
+         }
+ 
+diff --git a/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.h b/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.h
+index 803d75ebc97..1da51462922 100644
+--- a/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.h
++++ b/modules/tracktion_engine/plugins/effects/tracktion_SamplerPlugin.h
+@@ -109,6 +109,9 @@ private:
+     juce::ReferenceCountedArray<SampledNote> playingNotes;
+     juce::OwnedArray<SamplerSound> soundList;
+     juce::BigInteger highlightedNotes;
++    // Proof: Portamento Time (CC 5), in steps of 20 ms, and where in the block Portamento
++    // Control (CC 84) arrived: a note-on at the same sample glides the sound that rings last.
++    int portamentoSteps = 0, glideArmedAt = -1;
+ 
+     juce::ValueTree getSound (int index) const;
+ 

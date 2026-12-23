@@ -1,0 +1,103 @@
+diff --git a/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp b/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp
+index a3a0ae3..80f9ef9 100644
+--- a/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp
++++ b/modules/juce_audio_devices/audio_io/juce_AudioDeviceManager.cpp
+@@ -35,6 +35,53 @@
+ namespace juce
+ {
+ 
++// Proof Studio (docs/correctifs/juce-fermeture-carte.patch): a device is closed on a thread of its own,
++// never on the caller's. Windows once put the output on a Bluetooth headset that went
++// away again as it connected; audioDeviceListChanged closed it on the message thread, and the close
++// never came back (WASAPI's UnregisterAudioSessionNotification, waiting in AudioSes): the application
++// froze for good. A close that answers is waited for 100 ms, as before (an exclusive card is free again
++// when the next one opens); one that does not is left to finish alone.
++std::atomic<int> audioDevicesClosing { 0 };
++// The last close that outlived the wait, in ms, for Proof to read and clear: a slow one and one that
++// never ends are not the same cause.
++std::atomic<int> audioDeviceSlowCloseMs { 0 };
++
++static void closeElsewhere (std::unique_ptr<AudioIODevice> device, int waitMs = 100)
++{
++    if (device == nullptr)
++        return;
++
++    struct Closing
++    {
++        std::unique_ptr<AudioIODevice> device;
++        WaitableEvent done { true };
++    };
++
++    auto closing = std::make_shared<Closing>();
++    closing->device = std::move (device);
++    audioDevicesClosing.fetch_add (1, std::memory_order_acq_rel);
++
++    std::thread ([closing]
++    {
++       #if JUCE_WINDOWS
++        const auto com = CoInitializeEx (nullptr, COINIT_MULTITHREADED);
++       #endif
++        const auto from = Time::getMillisecondCounterHiRes();
++        closing->device.reset();
++
++        if (const auto took = (int) (Time::getMillisecondCounterHiRes() - from); took > 100)
++            audioDeviceSlowCloseMs.store (took, std::memory_order_release);
++       #if JUCE_WINDOWS
++        if (SUCCEEDED (com))
++            CoUninitialize();
++       #endif
++        audioDevicesClosing.fetch_sub (1, std::memory_order_acq_rel);
++        closing->done.signal();
++    }).detach();
++
++    closing->done.wait (waitMs);
++}
++
+ template <typename Setup>
+ static auto getSetupInfo (Setup& s, bool isInput)
+ {
+@@ -206,7 +253,13 @@ AudioDeviceManager::AudioDeviceManager()
+ 
+ AudioDeviceManager::~AudioDeviceManager()
+ {
+-    currentAudioDevice.reset();
++    stopDevice();
++    closeElsewhere (std::move (currentAudioDevice));
++
++    // The application is ending: a close that answers is given a moment, one that never does is left.
++    for (int waited = 0; audioDevicesClosing.load (std::memory_order_acquire) > 0 && waited < 2000; waited += 10)
++        Thread::sleep (10);
++
+     defaultMidiOutput.reset();
+ }
+ 
+@@ -295,7 +348,10 @@ void AudioDeviceManager::audioDeviceListChanged()
+ 
+         if (! currentDeviceStillAvailable)
+         {
+-            closeAudioDevice();
++            // Proof Studio: gone from the list, nothing reopens it; its close is not waited for at all.
++            stopDevice();
++            closeElsewhere (std::move (currentAudioDevice), 0);
++            loadMeasurer.reset();
+ 
+             if (auto e = createStateXml())
+                 initialiseFromXML (*e, true, preferredDeviceName, &currentSetup);
+@@ -742,7 +798,7 @@ void AudioDeviceManager::getAudioDeviceSetup (AudioDeviceSetup& setup) const
+ 
+ void AudioDeviceManager::deleteCurrentDevice()
+ {
+-    currentAudioDevice.reset();
++    closeElsewhere (std::move (currentAudioDevice));
+     currentSetup.inputDeviceName.clear();
+     currentSetup.outputDeviceName.clear();
+ }
+@@ -969,7 +1025,7 @@ void AudioDeviceManager::stopDevice()
+ void AudioDeviceManager::closeAudioDevice()
+ {
+     stopDevice();
+-    currentAudioDevice.reset();
++    closeElsewhere (std::move (currentAudioDevice));
+     loadMeasurer.reset();
+ }
+ 

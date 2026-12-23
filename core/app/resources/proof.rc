@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 Samy B and contributors
+
+// The icon of Proof Studio, drawn by scripts/marque.cmd from assets/marque:
+// the first icon of the executable, which Windows shows for
+// it, its windows, the taskbar and the Start menu.
+IDI_PROOF_ICON ICON "proof.ico"

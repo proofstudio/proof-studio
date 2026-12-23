@@ -1,0 +1,39 @@
+# Build trees
+/build/
+/out/
+/cmake-build-*/
+CMakeUserPresets.json
+compile_commands.json
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+.vs/
+
+# Python (services/)
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+
+# Local project data (versioning store, caches)
+*.sqlite-wal
+*.sqlite-shm
+/local-data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Des réglages personnels, jamais dans le dépôt.
+.claude/settings.local.json
+
+# Des notes de travail, jamais dans le dépôt.
+/progression.md
+/.equipe/

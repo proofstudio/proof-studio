@@ -1,0 +1,21 @@
+name: An idea
+description: Something Proof should do, or do better
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: The moment in your work, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your part
+      options:
+        - label: I could work on it

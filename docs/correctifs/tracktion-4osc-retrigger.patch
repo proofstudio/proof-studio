@@ -1,0 +1,15 @@
+diff --git a/modules/tracktion_engine/plugins/effects/tracktion_FourOscPlugin.cpp b/modules/tracktion_engine/plugins/effects/tracktion_FourOscPlugin.cpp
+index 5285ed68172..982134f3f74 100644
+--- a/modules/tracktion_engine/plugins/effects/tracktion_FourOscPlugin.cpp
++++ b/modules/tracktion_engine/plugins/effects/tracktion_FourOscPlugin.cpp
+@@ -348,6 +348,10 @@ public:
+ 
+     void noteStopped (bool allowTailOff) override
+     {
++        // A note released while a stolen voice still fades must not start
++        // again when the fade ends.
++        retrigger = false;
++
+         if (allowTailOff)
+         {
+             ampAdsr.noteOff();

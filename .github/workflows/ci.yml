@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# GitHub's own machines only: a pull request from a fork runs here, never on anybody's computer.
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.1.0
+      - name: Install clang-format
+        run: |
+          uv tool install clang-format==18.1.8
+          uv tool dir --bin >> "$GITHUB_PATH"
+      - name: Format
+        run: ./scripts/check-format.sh
+      - name: Hygiene rules
+        run: uv run --no-project python scripts/check_hygiene.py
+      - name: Workspaces
+        run: uv run --no-project --with jsonschema python scripts/validate_workspaces.py
+
+  services:
+    name: Services (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: services
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.1.0
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Tests
+        run: uv run pytest
+
+  domain:
+    name: Domain (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Ninja
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y ninja-build
+      - name: Build and test (Linux)
+        if: runner.os == 'Linux'
+        env:
+          CC: clang
+          CXX: clang++
+        run: |
+          cmake --preset domain-only
+          cmake --build --preset domain-only
+          ctest --preset domain-only
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: scripts\build.cmd domain-only
+      - name: Test (Windows)
+        if: runner.os == 'Windows'
+        run: ctest --preset domain-only

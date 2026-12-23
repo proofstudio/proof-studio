@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Proof Studio">
+  <!-- Variante pour 16 à 20 px : l'onde réduite à un plat, la coche gardée. -->
+  <rect x="10" y="10" width="180" height="180" rx="44" fill="#1B2333"/>
+  <path d="M50 108 L 96 108 L 112 124 L 156 70" fill="none" stroke="#F7F5F0" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

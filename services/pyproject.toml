@@ -1,0 +1,101 @@
+[project]
+name = "daw-services"
+version = "0.1.0"
+description = "Python services for DAW IA: MCP server, harmonic engine, conditioning, IAProvider."
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2",
+    # Every HTTPS download verifies through Windows' own chain engine: Python's
+    # `ssl` only reads the roots already in the store, and a fresh Windows fetches them on demand.
+    "truststore>=0.10",
+]
+
+# The stem separator's model (Spleeter, run in
+# PyTorch): installed by the DAW the first time a
+# separation is asked for (`uv sync --extra stems`), never by the CI.
+[project.optional-dependencies]
+stems = [
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "soundfile>=0.12",
+]
+# The push-to-talk's transcriber: installed by the DAW the first time
+# the key is held (`uv sync --extra voix`), never by the CI. No PyTorch.
+# sherpa-onnx declares its native core dynamically, which the lock does not
+# see: it is named here, at the same version.
+voix = [
+    "sherpa-onnx==1.13.8",
+    "sherpa-onnx-core==1.13.8",
+]
+# The model of notes: AMT exported once to ONNX int8
+# (tools/amt_export.py), read with ONNX Runtime and numpy alone. Installed by
+# hand while a model is a bench's (`uv sync --extra notes --inexact`), never
+# by the CI.
+notes = [
+    "onnxruntime==1.31.1",
+]
+# The audio made notes: Basic Pitch's model read by ONNX Runtime, ADTOF's by torch (the `stems`
+# extra, with which it is installed: `uv sync --extra stems --extra transcription`), the first time « En
+# faire des notes » runs, never by the CI.
+transcription = [
+    "onnxruntime==1.31.1",
+]
+# The lyrics under the notes: the hyphenation dictionaries that cut a text in syllables,
+# for `daw-services chant`; pure Python.
+chant = [
+    "pyphen==0.17.2",
+]
+
+[project.scripts]
+daw-services = "daw_services.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+# The error rates of the voice, measured by hand.
+voix-essai = [
+    "jiwer>=4",
+    "text2num>=2.5",
+]
+# The bench of the conversation, by hand,
+# with the `voix` and `notes` extras (sherpa-onnx, ONNX Runtime).
+banc-conversation = [
+    "text2num>=2.5",
+    "scipy>=1.14",
+    "soundfile>=0.12",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/daw_services"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+# Windows is the only target, Linux runs the CI: the lock is resolved for
+# those two and no other.
+[tool.uv]
+environments = ["sys_platform == 'win32'", "sys_platform == 'linux'"]
+
+# PyTorch for the CPU only: the CUDA wheels weigh gigabytes, and the DAW
+# targets laptops without a graphics card.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

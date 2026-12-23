@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- The segment heap of Windows for Proof: the standard heap kept what editing frees, 15.8 Mo per hour against 4.1.
+     The linker merges this fragment into the manifest JUCE already writes. Ignored before Windows 10 2004.
+     daw-plugin-host.exe keeps the standard heap. -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <heapType xmlns="http://schemas.microsoft.com/SMI/2020/WindowsSettings">SegmentHeap</heapType>
+    </windowsSettings>
+  </application>
+</assembly>

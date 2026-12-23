@@ -1,0 +1,29 @@
+name: Windows, the whole application
+
+# By hand, from the Actions tab: a complete build takes hours on a shared machine.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  application:
+    runs-on: windows-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - name: Submodules
+        shell: bash
+        run: ./scripts/bootstrap-submodules.sh
+      - uses: astral-sh/setup-uv@v10.1.0
+        with:
+          python-version: "3.12"
+      - name: Services
+        working-directory: services
+        run: uv sync --locked
+      - name: Build
+        shell: cmd
+        run: scripts\build.cmd windows-msvc-release
+      - name: Test
+        run: ctest --preset windows-msvc-release
