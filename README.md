@@ -91,6 +91,10 @@ optional: with one, a model also decides the settings of the automatic mix, poin
 your sentence when you replace a sound or ask for a whole beat. [docs/reseau.md](docs/reseau.md) lists every address the
 code can reach.
 
+<img src="docs/images/terminal.webp" alt="Claude Code in Proof's terminal: it has written a bassline in bars 1 to 4 of the 808 track. Above it, Proof's receipt says what was done, with Discard and Keep, and the canvas shows the new block" width="540">
+
+The request here was “Add a bassline on the 808 in bars 1 to 4”.
+
 ## What it does not do yet
 
 - It runs on Windows only.

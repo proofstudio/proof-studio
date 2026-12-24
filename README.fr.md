@@ -94,6 +94,10 @@ facultative : avec elle, un modèle décide aussi des réglages du mixage automa
 lit ta phrase quand tu remplaces un son ou demandes un beat entier. [docs/reseau.md](docs/reseau.md) liste chaque
 adresse que le code peut joindre.
 
+<img src="docs/images/terminal.webp" alt="Claude Code dans le terminal de Proof, en anglais : il a écrit une ligne de basse aux mesures 1 à 4 de la piste 808. Au-dessus, le reçu de Proof dit ce qui a été fait, avec Refuser et Garder, et la toile montre le nouveau bloc" width="540">
+
+La demande était : « Add a bassline on the 808 in bars 1 to 4 » (« ajoute une ligne de basse sur la 808, mesures 1 à 4 »).
+
 ## Ce qu'il ne fait pas encore
 
 - Il ne tourne que sur Windows.
